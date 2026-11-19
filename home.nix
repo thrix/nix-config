@@ -403,6 +403,15 @@ in {
       echo -e "\e[32mSet permissions of /var/cache/man to $USER:$USER\e[0m"
       /usr/bin/sudo chown -Rf $USER:$USER /var/cache/man
     fi
+
+    # Enable the podman socket on the host (not inside the toolbox): podman
+    # itself runs on the host (see the fedoraHost podman wrapper), and the
+    # socket is shared into the toolbox via the host's /run/user/$UID. thv
+    # (toolhive) needs it to talk to the container runtime.
+    if ! /usr/bin/flatpak-spawn --host systemctl --user is-enabled --quiet podman.socket 2>/dev/null; then
+      echo -e "\e[32mEnabling podman.socket on host\e[0m"
+      /usr/bin/flatpak-spawn --host systemctl --user enable --now podman.socket
+    fi
   '';
 
   # Let Home Manager install and manage itself.
