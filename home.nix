@@ -437,7 +437,7 @@ in {
            if ! grep -q onepassword-cli /etc/group; then
       echo "Adding 'onepassword-cli' group"
       sudo groupadd -f onepassword-cli
-      sudo usermod -aG onepassword-cli thrix
+      sudo usermod -aG onepassword-cli ${username}
            fi
 
            # 1password needs to be run with the correct group for app CLI integration to work
