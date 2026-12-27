@@ -195,6 +195,7 @@ in {
         thv run \
           --name github-thrix \
           --transport stdio \
+          --proxy-port 27706 \
           -e MCP_TRANSPORT=stdio \
           --secret github_thrix_token,target=GITHUB_PERSONAL_ACCESS_TOKEN \
           ghcr.io/github/github-mcp-server:v0.23.0
@@ -219,6 +220,7 @@ in {
         thv run \
           --name gitlab-mcp \
           --transport stdio \
+          --proxy-port 65428 \
           -e MCP_TRANSPORT=stdio \
           -e USE_PIPELINE=true \
           -e USE_MILESTONE=true \
@@ -240,6 +242,7 @@ in {
         thv run \
           --name gitlab-cee-mcp \
           --transport stdio \
+          --proxy-port 65429 \
           -e MCP_TRANSPORT=stdio \
           -e USE_PIPELINE=true \
           -e USE_MILESTONE=true \

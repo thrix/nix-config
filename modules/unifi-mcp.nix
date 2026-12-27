@@ -19,7 +19,13 @@
     }
     [ -n "$password" ] || { echo "unifi-mcp: empty password — skipping"; exit 0; }
 
-    printf '%s' "$password" | thv secret set unifi_password
+    # Use the read-only environment secrets provider for this unit: the
+    # default `encrypted` provider needs an OS keyring (org.freedesktop.secrets)
+    # which is not available in a headless user session, and it would prompt
+    # for a keyring password with no TTY. The secret is resolved by name from
+    # TOOLHIVE_SECRET_unifi_password at `thv run` time — it stays out of argv.
+    export TOOLHIVE_SECRETS_PROVIDER=environment
+    export TOOLHIVE_SECRET_unifi_password="$password"
 
     # thv restart does NOT re-resolve secrets — full recreate required
     thv stop unifi-network-mcp 2>/dev/null || true
@@ -29,6 +35,7 @@
       --name unifi-network-mcp \
       --transport stdio \
       --network host \
+      --proxy-port ${toString cfg.proxyPort} \
       -e UNIFI_HOST=${cfg.host} \
       -e UNIFI_USERNAME=${cfg.username} \
       -e UNIFI_CONTROLLER_TYPE=${cfg.controllerType} \
@@ -90,6 +97,18 @@ in {
       type = lib.types.str;
       default = "nix";
       description = "Toolbox container the systemd unit runs the start script in.";
+    };
+
+    proxyPort = lib.mkOption {
+      type = lib.types.port;
+      default = 16244;
+      description = ''
+        Host port for the toolhive HTTP proxy. Pinned because toolhive picks a
+        random port in 10000-65535 whenever the workload is created without
+        --proxy-port, and this workload is recreated on every activation —
+        client configs (mcp.json) would break on every switch. Note toolhive
+        silently falls back to a random port if this one is already in use.
+      '';
     };
 
     onePassword = {
