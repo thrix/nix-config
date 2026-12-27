@@ -251,6 +251,20 @@ in {
     };
   };
 
+  # UniFi Network MCP server (toolhive + 1Password). The intrusion/event
+  # tools (unifi_list_events, unifi_list_alarms, unifi_get_ips_events, ...)
+  # are local_only, so they need the UniFi OS local account password — not
+  # the API key. The password is read from 1Password at start and stored as
+  # an encrypted toolhive secret (same pattern as the vault refresh timers).
+  unifiMCP = {
+    enable = username == "thrix";
+    host = "192.168.1.1";
+    username = "thrix";
+    controllerType = "proxy";
+    toolboxContainer = toolboxContainer;
+    onePassword.passwordRef = "op://Personal/dyrqmvt6dcvcxiffnapi3c5ena/password";
+  };
+
   dnf = {
     enable = true;
     # Packages from public Fedora repos. RH-internal repos, the qa-tools Copr,

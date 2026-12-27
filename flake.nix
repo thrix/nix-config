@@ -76,6 +76,7 @@
     homeManagerModules = {
       dnf = import ./modules/dnf.nix;
       hostConfig = import ./modules/host-config.nix;
+      unifiMCP = import ./modules/unifi-mcp.nix;
       vault = import ./modules/vault.nix;
     };
 
@@ -86,6 +87,7 @@
         nixvim.homeModules.nixvim
         ./modules/dnf.nix
         ./modules/host-config.nix
+        ./modules/unifi-mcp.nix
         ./modules/vault.nix
         # Expose nixGL packages so home.nix can wrap GPU apps (winboat).
         {targets.genericLinux.nixGL.packages = nixgl.packages;}
@@ -105,6 +107,7 @@
         nixvim.homeModules.nixvim
         ./modules/dnf.nix
         ./modules/host-config.nix
+        ./modules/unifi-mcp.nix
         ./modules/vault.nix
         # Expose nixGL packages so home.nix can wrap GPU apps (winboat).
         {targets.genericLinux.nixGL.packages = nixgl.packages;}
